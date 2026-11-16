@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Data Storm | Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <span>Data<span class="purple">Storm</span></span>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#upload" class="nav-link">☁ Upload Data</a>
+            <a href="#analytics" class="nav-link">◈ Analytics</a>
+            <a href="#data-table" class="nav-link">▤ Data Table</a>
+            <a href="#insights" class="nav-link">✧ Insights</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" class="theme-btn">☀ Light Mode</button>
+            <p>Data Storm v1.0</p>
+            <p>Powered by JavaScript</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your data analytics workspace.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="status">● System Online</span>
+                <div class="avatar">DS</div>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload">
+            <div>
+                <h2>Upload Your Dataset</h2>
+                <p>Upload a CSV file to analyze your data.</p>
+            </div>
+
+            <label class="upload-btn" for="fileInput">
+                ↑ Upload CSV
+            </label>
+            <input type="file" id="fileInput" accept=".csv" hidden>
+        </section>
+
+        <p id="fileStatus" class="file-status">
+            Showing sample dataset
+        </p>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Records</span>
+                    <span class="stat-icon purple-bg">▤</span>
+                </div>
+                <h2 id="totalRecords">0</h2>
+                <p>Records available</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Value</span>
+                    <span class="stat-icon blue-bg">₹</span>
+                </div>
+                <h2 id="totalValue">0</h2>
+                <p>Sum of numeric data</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Average Value</span>
+                    <span class="stat-icon green-bg">∑</span>
+                </div>
+                <h2 id="averageValue">0</h2>
+                <p>Average numeric value</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Numeric Columns</span>
+                    <span class="stat-icon orange-bg">▥</span>
+                </div>
+                <h2 id="totalColumns">0</h2>
+                <p>Analyzed columns</p>
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="analytics-section" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Data Analytics</h2>
+                    <p>Visual representation of your dataset</p>
+                </div>
+
+                <select id="chartType">
+                    <option value="bar">Bar Chart</option>
+                    <option value="line">Line Chart</option>
+                    <option value="doughnut">Doughnut Chart</option>
+                </select>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="dataChart"></canvas>
+                <p id="chartMessage" class="chart-message"></p>
+            </div>
+
+        </section>
+
+        <!-- Insights -->
+        <section class="insights-section" id="insights">
+            <h2>Smart Insights ✨</h2>
+            <p class="section-subtitle">Automatically generated data observations</p>
+
+            <div id="insightsContainer" class="insights-grid">
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section class="table-section" id="data-table">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dataset Explorer</h2>
+                    <p>Search and explore your records</p>
+                </div>
+
+                <button id="exportBtn" class="export-btn">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="table-controls">
+                <input type="text" id="searchInput"
+                    placeholder="Search records...">
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="tableInfo" class="table-info"></p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 The Data Storm | Built with HTML, CSS & JavaScript</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
